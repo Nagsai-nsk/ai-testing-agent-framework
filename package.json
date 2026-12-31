@@ -1,0 +1,28 @@
+{
+  "name": "ai-testing-agent-framework",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Multi-agent AI testing framework: planner, explorer, generator, executor, reviewer, healer and triage agents with Playwright + MCP (Jira/Atlassian, GitHub, filesystem).",
+  "type": "commonjs",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:regression": "playwright test --grep @regression",
+    "test:saucedemo": "playwright test tests/saucedemo",
+    "test:unit": "playwright test tests/unit",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit",
+    "orchestrate": "ts-node --transpile-only src/orchestrator/cli.ts",
+    "orchestrate:dry-run": "ts-node --transpile-only src/orchestrator/cli.ts --dry-run",
+    "mcp:playwright": "npx -y @playwright/mcp@latest --caps=network,storage"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^22.0.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.7.0"
+  }
+}
